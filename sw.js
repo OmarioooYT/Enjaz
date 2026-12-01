@@ -11,28 +11,31 @@
 
 // Enjaz service worker: offline app shell + notification clicks.
 // Bump CACHE_VERSION when the list of shell files changes.
-const CACHE_VERSION = 'enjaz-v5';
+const CACHE_VERSION = 'enjaz-v6';
+// Must match the ?v= on CSS/JS links in index.html and enjaz.html. Bump both
+// (and CACHE_VERSION) on every release so a new page never runs old scripts.
+const ASSET_VERSION = '6';
 const APP_SHELL = [
   'enjaz.html',
   'index.html',
   'manifest.webmanifest',
-  'css/base.css',
-  'css/animations.css',
-  'css/components.css',
-  'css/home.css',
-  'js/state.js',
-  'js/i18n.js',
-  'js/ui.js',
-  'js/auth.js',
-  'js/data.js',
-  'js/render.js',
-  'js/projects-tasks.js',
-  'js/ai-assistant.js',
-  'js/features.js',
-  'js/ai-files.js',
-  'js/app.js',
-  'js/home.js',
-  'js/tailwind-config.js',
+  'css/base.css?v=' + ASSET_VERSION,
+  'css/animations.css?v=' + ASSET_VERSION,
+  'css/components.css?v=' + ASSET_VERSION,
+  'css/home.css?v=' + ASSET_VERSION,
+  'js/state.js?v=' + ASSET_VERSION,
+  'js/i18n.js?v=' + ASSET_VERSION,
+  'js/ui.js?v=' + ASSET_VERSION,
+  'js/auth.js?v=' + ASSET_VERSION,
+  'js/data.js?v=' + ASSET_VERSION,
+  'js/render.js?v=' + ASSET_VERSION,
+  'js/projects-tasks.js?v=' + ASSET_VERSION,
+  'js/ai-assistant.js?v=' + ASSET_VERSION,
+  'js/features.js?v=' + ASSET_VERSION,
+  'js/ai-files.js?v=' + ASSET_VERSION,
+  'js/app.js?v=' + ASSET_VERSION,
+  'js/landing.js?v=' + ASSET_VERSION,
+  'js/tailwind-config.js?v=' + ASSET_VERSION,
   'assets/logo.png',
   'assets/brand-logo.png',
   'assets/icon-192.png',
@@ -65,15 +68,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/**
+ * Fetches a request, retrying once after a short pause if the network fails.
+ *
+ * @param {Request} req
+ * @returns {Promise<Response>}
+ */
+function fetchWithRetry(req) {
+  return fetch(req).catch(() => new Promise(resolve => setTimeout(resolve, 400)).then(() => fetch(req)));
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
   // Own files: network first (always fresh online), cache when offline.
+  // A failed request is retried once before falling back to the cache, and
+  // the fallback matches the exact URL (including ?v=) so an updated page is
+  // never paired with an older cached script. Only page navigations ignore
+  // the query string, so /?project=… still opens offline.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
+      fetchWithRetry(req)
         .then(res => {
           if (res.ok) {
             const copy = res.clone();
@@ -81,7 +98,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }))
+        .catch(() => caches.match(req, { ignoreSearch: req.mode === 'navigate' }))
     );
     return;
   }

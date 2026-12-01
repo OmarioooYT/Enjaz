@@ -164,7 +164,7 @@ Any static host works: GitHub Pages, Netlify, Vercel, Cloudflare Pages. With **G
 │   │                           notifications, summary, undo, offline
 │   ├── ai-files.js         10. Reading PDF/Word/Excel/text attachments for the AI
 │   ├── app.js              11. Startup and keyboard shortcuts
-│   ├── home.js              Landing page logic
+│   ├── landing.js           Landing page logic
 │   └── tailwind-config.js   Shared Tailwind theme
 ├── supabase/
 │   ├── schema.sql           Tables, row-level security, functions, triggers
@@ -223,11 +223,11 @@ All access rules live in the database ([`supabase/schema.sql`](supabase/schema.s
 - **Escape all user content** inserted into HTML with `escapeHtml()`. For values inside inline handlers like `onclick="fn(…)"`, use `jsArg()`.
 - **Translations:**
   - App strings live in `js/i18n.js`; newer ones are added with `Object.assign(I18N.ar, …)` in `js/features.js`.
-  - Landing page strings live in `js/home.js`.
+  - Landing page strings live in `js/landing.js`.
   - Elements with `data-i18n="key"` are translated automatically.
   - Always add both `ar` and `en`.
 - **Database changes:** append them to `supabase/schema.sql` in an idempotent way (`if not exists`, `drop policy if exists`, `create or replace`), and grant API access to new tables explicitly.
-- **Service worker:** when you add files to the app shell, add them to `APP_SHELL` in `sw.js` and bump `CACHE_VERSION`.
+- **Releases:** bump the `?v=` on CSS/JS links in `index.html` and `enjaz.html` together with `ASSET_VERSION` and `CACHE_VERSION` in `sw.js`, so returning visitors never get a new page with old scripts. New app-shell files go in `APP_SHELL`.
 
 ## Troubleshooting
 
