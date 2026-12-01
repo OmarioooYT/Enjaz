@@ -214,982 +214,244 @@
 </head>
 
 <body id="top" class="min-h-screen selection:bg-brand/30 selection:text-orange-200">
-  <!-- Top Scroll Progress Bar -->
-  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand focus:text-white">Skip to content</a>
 
-  <!-- Sticky Navigation -->
   <header class="nav-glass sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand with Official Enjaz Logo -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <img src="assets/brand-logo.png" alt="Enjaz Logo"
-          class="w-11 h-11 object-contain drop-shadow-[0_2px_10px_rgba(252,106,13,0.35)] group-hover:scale-105 transition-transform" />
+      <a href="#top" class="flex items-center gap-3">
+        <img src="assets/brand-logo.png" alt="" width="44" height="44" class="w-11 h-11 object-contain" />
         <div class="leading-tight">
-          <span data-i18n="brandName" class="block font-display font-extrabold text-base text-white tracking-tight">إنجاز</span>
+          <span data-i18n="brandName" class="block font-display font-extrabold text-base text-white">إنجاز</span>
           <span data-i18n="brandSub" class="block text-[11px] text-zinc-400">إدارة مشاريع الفرق</span>
         </div>
       </a>
-
-      <!-- Desktop Nav -->
-      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
-        <a href="#overview" data-i18n="navOverview" class="py-3 hover:text-white transition-colors">نظرة عامة</a>
-        <a href="#journey" data-i18n="navJourney" class="py-3 hover:text-white transition-colors">كيف يعمل</a>
+      <nav aria-label="Main" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#how" data-i18n="navHow" class="py-3 hover:text-white transition-colors">كيف يعمل</a>
         <a href="#features" data-i18n="navFeatures" class="py-3 hover:text-white transition-colors">المميزات</a>
-        <a href="#whats-new" class="py-3 hover:text-white transition-colors hidden lg:inline-flex items-center gap-1.5"><span data-i18n="navNew">الجديد</span><span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" aria-hidden="true"></span></a>
-        <a href="#use-cases" data-i18n="navUseCases" class="py-3 hover:text-white transition-colors">لمن إنجاز؟</a>
+        <a href="#who" data-i18n="navWho" class="py-3 hover:text-white transition-colors">لمن إنجاز؟</a>
+        <a href="#faq" data-i18n="navFaq" class="py-3 hover:text-white transition-colors">الأسئلة الشائعة</a>
       </nav>
-
-      <!-- Actions -->
       <div class="flex items-center gap-2.5">
-        <button type="button" onclick="toggleHomeLanguage()"
-          class="lang-pill h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-zinc-200 cursor-pointer"
-          aria-label="Toggle Language">
-          <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span id="langToggleLabel" class="font-mono">EN</span>
+        <button type="button" onclick="toggleHomeLanguage()" aria-label="Switch language / تغيير اللغة"
+          class="lang-pill h-11 px-3 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-zinc-200 cursor-pointer">
+          <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langToggleLabel">EN</span>
         </button>
-
-        <a href="enjaz.html"
-          class="btn-brand hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-xl text-xs sm:text-sm font-semibold">
-          <span data-i18n="launchApp">افتح التطبيق</span>
-          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-
-        <button id="mobileNavBtn" type="button" onclick="toggleMobileNav()" aria-expanded="false"
-          aria-controls="mobileNavMenu" aria-label="Toggle Menu"
+        <a href="enjaz.html" class="btn-brand hidden sm:inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-bold"><span data-i18n="startFree">ابدأ مجاناً</span></a>
+        <button id="mobileNavBtn" type="button" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Menu"
           class="md:hidden w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobileNavMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-2">
-      <a href="#overview" onclick="toggleMobileNav(false)" data-i18n="navOverview"
-        class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">نظرة عامة</a>
-      <a href="#journey" onclick="toggleMobileNav(false)" data-i18n="navJourney"
-        class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">كيف يعمل</a>
-      <a href="#features" onclick="toggleMobileNav(false)" data-i18n="navFeatures"
-        class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">المميزات</a>
-      <a href="#whats-new" onclick="toggleMobileNav(false)" data-i18n="navNew"
-        class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">الجديد</a>
-      <a href="#use-cases" onclick="toggleMobileNav(false)" data-i18n="navUseCases"
-        class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">لمن إنجاز؟</a>
-      <a href="enjaz.html"
-        class="btn-brand mt-2 w-full inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl text-sm font-semibold">
-        <span data-i18n="launchApp">افتح التطبيق</span>
-      </a>
+    <div id="mobileNavMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-3 space-y-1">
+      <a href="#how" onclick="toggleMobileNav(false)" data-i18n="navHow" class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">كيف يعمل</a>
+      <a href="#features" onclick="toggleMobileNav(false)" data-i18n="navFeatures" class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">المميزات</a>
+      <a href="#who" onclick="toggleMobileNav(false)" data-i18n="navWho" class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">لمن إنجاز؟</a>
+      <a href="#faq" onclick="toggleMobileNav(false)" data-i18n="navFaq" class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">الأسئلة الشائعة</a>
+      <a href="enjaz.html" class="btn-brand mt-2 w-full inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm font-bold"><span data-i18n="startFree">ابدأ مجاناً</span></a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section with 3D Floating Logo & 3D Interactive Stage -->
-    <section id="overview" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+  <main id="main">
+    <!-- Hero: what it is, what to do, and the real product -->
+    <section class="relative overflow-hidden">
       <div class="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 3D Floating Enjaz Logo Emblem -->
-        <div class="scene-3d flex justify-center mb-7">
-          <div class="logo-orb-3d w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">
-            <img src="assets/brand-logo.png" alt="Enjaz Emblem" class="w-full h-full object-contain depth-sm drop-shadow-[0_10px_24px_rgba(252,106,13,0.5)]" />
-          </div>
-        </div>
-
-        <!-- Hero Copy -->
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 lg:pt-20">
         <div class="max-w-3xl mx-auto text-center">
-          <div
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-semibold tracking-wide mb-6">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">مجاني · عربي وإنجليزي · يعمل من المتصفح</span>
-          </div>
-
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] text-white leading-[1.4] tracking-tight">
-            <span data-i18n="heroTitleStart">نظّم مشاريع فريقك،</span>
-            <!-- Gradient text is only painted inside the element's box, so the
-                 padding keeps Arabic descenders and dots (ي، س، ة) from being cut off. -->
-            <span class="block pt-[0.1em] pb-[0.45em] -mb-[0.35em] bg-gradient-to-r from-brand via-orange-400 to-amber-300 bg-clip-text text-transparent"
-              data-i18n="heroTitleAccent">بمساعدة الذكاء الاصطناعي</span>
+          <p data-i18n="heroPill" class="inline-flex items-center px-3 py-1 rounded-full border border-brand/30 bg-brand/10 text-xs font-semibold text-orange-200">مجاني · بدون تثبيت · عربي وإنجليزي</p>
+          <h1 class="mt-5 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.3]">
+            <span data-i18n="heroTitle1" class="block">تابع مهام فريقك</span>
+            <span data-i18n="heroTitle2" class="block text-brand">في مكان واحد</span>
           </h1>
-
-          <p data-i18n="heroDesc"
-            class="mt-6 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mx-auto">
-            لوحة مهام يرى فيها كل أعضاء الفريق التحديثات في نفس اللحظة. أضف المهام، ووزّعها على الفريق، وتابع ما أُنجز وما تأخر. والمساعد الذكي يحوّل أي هدف كبير إلى خطوات صغيرة واضحة.
-          </p>
-
-          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <a href="enjaz.html"
-              class="btn-brand w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-2xl text-sm sm:text-base font-bold">
-              <span data-i18n="ctaPrimary">ابدأ مجاناً</span>
-              <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
+          <p data-i18n="heroDesc" class="mt-5 text-lg text-zinc-300 leading-relaxed max-w-2xl mx-auto">أنشئ مشروعاً، وادعُ فريقك بكود، ووزّعوا المهام على لوحة يراها الجميع لحظة بلحظة. ومساعد ذكي يحوّل أي هدف كبير إلى مهام صغيرة.</p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="enjaz.html" class="btn-brand inline-flex items-center justify-center gap-2 h-12 px-7 text-base rounded-xl font-bold">
+              <span data-i18n="startFree">ابدأ مجاناً</span>
+              <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#journey"
-              class="btn-ghost w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-6 rounded-2xl text-sm sm:text-base font-semibold">
-              <span data-i18n="ctaSecondary">شاهد كيف يعمل</span>
-            </a>
+            <a href="#how" class="btn-ghost inline-flex items-center justify-center h-12 px-6 rounded-xl text-base font-semibold"><span data-i18n="heroSecondary">شاهد كيف يعمل</span></a>
           </div>
+          <p class="mt-4 flex items-start justify-center gap-2 text-sm text-zinc-400"><svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="heroNote">لا يحتاج تسجيلاً: اكتب اسمك وأنشئ أول مشروع في دقيقة.</span></p>
         </div>
-
-        <!-- Key Project Metrics Strip -->
-        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto reveal scene-3d">
-          <div data-tilt data-tilt-max="7" class="tilt-3d rounded-2xl bg-surface/90 border border-white/10 p-4 text-center">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div data-i18n="stat1Val" class="font-display font-bold text-lg sm:text-xl text-white depth-sm">مجاني</div>
-            <div data-i18n="stat1Label" class="mt-1 text-xs text-zinc-400">بلا اشتراك ولا بطاقة ائتمان</div>
+        <div class="mt-12 sm:mt-14 max-w-5xl mx-auto">
+          <!-- Phones get a phone-sized screenshot so the text stays readable -->
+          <div class="sm:hidden max-w-[300px] mx-auto rounded-[2rem] overflow-hidden border-4 border-zinc-800 shadow-2xl shadow-black/70">
+            <img src="assets/home/ar-mobile.webp" data-src-ar="assets/home/ar-mobile.webp" data-src-en="assets/home/en-mobile.webp" data-i18n-alt="heroImgAlt" alt="لقطة من تطبيق إنجاز: لوحة مهام مشروع إطلاق متجر إلكتروني بثلاثة أعمدة وملخص اليوم" width="585" height="996" loading="lazy" decoding="async" class="block w-full h-auto " />
           </div>
-          <div data-tilt data-tilt-max="7" class="tilt-3d rounded-2xl bg-surface/90 border border-white/10 p-4 text-center">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div data-i18n="stat2Val" class="font-display font-bold text-lg sm:text-xl text-brand depth-sm">عربي وإنجليزي</div>
-            <div data-i18n="stat2Label" class="mt-1 text-xs text-zinc-400">بدّل اللغة بضغطة واحدة</div>
+          <div class="hidden sm:block">
+            <div class="browser-frame rounded-2xl overflow-hidden ">
+            <div class="flex items-center gap-1.5 px-4 h-8 border-b border-white/10 bg-white/[0.02]" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <img src="assets/home/ar-board.webp" data-src-ar="assets/home/ar-board.webp" data-src-en="assets/home/en-board.webp" data-i18n-alt="heroImgAlt" alt="لقطة من تطبيق إنجاز: لوحة مهام مشروع إطلاق متجر إلكتروني بثلاثة أعمدة وملخص اليوم" width="1600" height="1000" loading="lazy" decoding="async" class="block w-full h-auto " />
           </div>
-          <div data-tilt data-tilt-max="7" class="tilt-3d rounded-2xl bg-surface/90 border border-white/10 p-4 text-center">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div data-i18n="stat3Val" class="font-display font-bold text-lg sm:text-xl text-white depth-sm">فوري</div>
-            <div data-i18n="stat3Label" class="mt-1 text-xs text-zinc-400">الفريق يرى كل تعديل في لحظته</div>
-          </div>
-          <div data-tilt data-tilt-max="7" class="tilt-3d rounded-2xl bg-surface/90 border border-white/10 p-4 text-center">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div data-i18n="stat4Val" class="font-display font-bold text-lg sm:text-xl text-white depth-sm">بلا تثبيت</div>
-            <div data-i18n="stat4Label" class="mt-1 text-xs text-zinc-400">يعمل من المتصفح على أي جهاز</div>
-          </div>
-        </div>
-
-        <!-- 3D Interactive Browser Showcase Stage -->
-        <div class="mt-14 reveal scene-3d">
-          <div data-tilt data-tilt-max="4" class="tilt-3d browser-frame rounded-3xl relative">
-            <div class="tilt-glare" aria-hidden="true"></div>
-
-            <!-- Floating 3D HUD Badges (Desktop) -->
-            <div class="hidden xl:flex items-center gap-2.5 hud-float-3d rounded-2xl px-3.5 py-2.5 absolute -top-5 -start-5 z-20">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" aria-hidden="true"></span>
-              <div>
-                <div data-i18n="hudLiveTitle" class="text-xs font-bold text-white">تحديث فوري</div>
-                <div data-i18n="hudLiveSub" class="text-[10px] text-zinc-400">يظهر التعديل عند الفريق كله</div>
-              </div>
-            </div>
-
-            <div class="hidden xl:flex items-center gap-2.5 hud-float-3d rounded-2xl px-3.5 py-2.5 absolute -bottom-5 -end-5 z-20"
-              style="animation-delay: 1.2s;">
-              <div class="w-7 h-7 rounded-lg bg-brand/20 border border-brand/40 flex items-center justify-center text-brand">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
-                </svg>
-              </div>
-              <div>
-                <div data-i18n="hudAiTitle" class="text-xs font-bold text-white">مساعد ذكي</div>
-                <div data-i18n="hudAiSub" class="text-[10px] text-zinc-400">يقسّم المهمة بضغطة</div>
-              </div>
-            </div>
-
-            <!-- Browser Top Bar -->
-            <div class="px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0D0D13] rounded-t-3xl flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500/80" aria-hidden="true"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-400/80" aria-hidden="true"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500/80" aria-hidden="true"></span>
-                <img src="assets/brand-logo.png" alt="" class="ms-2 w-5 h-5 object-contain hidden sm:inline-block" aria-hidden="true" />
-                <span data-i18n="previewUrl"
-                  class="hidden sm:inline-block font-mono text-xs text-zinc-400 bg-white/5 px-3 py-1 rounded-lg border border-white/5">
-                  enjaz-os.vercel.app
-                </span>
-              </div>
-
-              <!-- Interactive View Tabs -->
-              <div role="tablist" aria-label="Workspace preview modes" class="flex items-center gap-1.5 relative z-10">
-                <button type="button" role="tab" aria-selected="true" data-preview-tab="kanban"
-                  onclick="switchPreviewTab('kanban')"
-                  class="preview-tab px-3.5 py-2 min-h-[44px] rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer">
-                  <span data-i18n="previewTabKanban">لوحة المهام</span>
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-preview-tab="ai"
-                  onclick="switchPreviewTab('ai')"
-                  class="preview-tab px-3.5 py-2 min-h-[44px] rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer">
-                  <span data-i18n="previewTabAi">المساعد الذكي</span>
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-preview-tab="team"
-                  onclick="switchPreviewTab('team')"
-                  class="preview-tab px-3.5 py-2 min-h-[44px] rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer">
-                  <span data-i18n="previewTabTeam">الفريق</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Panel 1: Kanban Board Preview -->
-            <div data-preview-panel="kanban" class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-4 depth-sm">
-              <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 space-y-3">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span class="flex items-center gap-2 text-zinc-200">
-                    <span class="w-2 h-2 rounded-full bg-zinc-400" aria-hidden="true"></span>
-                    <span data-i18n="colTodo">قيد الانتظار</span>
-                  </span>
-                  <span class="font-mono text-zinc-400">1</span>
-                </div>
-                <div class="rounded-xl bg-surfaceElevated border border-white/10 p-3.5 space-y-2.5">
-                  <span data-i18n="mockTask1Tag"
-                    class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">أولوية عالية</span>
-                  <p data-i18n="mockTask1Title" class="text-sm font-semibold text-white">تصميم صفحة الدفع</p>
-                  <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-                    <span dir="ltr" class="font-mono">#ENJ-14</span>
-                    <span class="w-6 h-6 rounded-full bg-indigo-500/25 text-indigo-300 flex items-center justify-center font-bold" data-i18n="mockInit2">س</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-surface/90 border border-brand/25 p-4 space-y-3">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span class="flex items-center gap-2 text-brand">
-                    <span class="w-2 h-2 rounded-full bg-brand" aria-hidden="true"></span>
-                    <span data-i18n="colProg">جاري العمل</span>
-                  </span>
-                  <span class="font-mono text-brand">2</span>
-                </div>
-                <div class="rounded-xl bg-surfaceElevated border border-brand/30 p-3.5 space-y-2.5">
-                  <span data-i18n="mockTask2Tag"
-                    class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25">عاجل</span>
-                  <p data-i18n="mockTask2Title" class="text-sm font-semibold text-white">ربط بوابة الدفع</p>
-                  <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-                    <span dir="ltr" class="font-mono">#ENJ-18</span>
-                    <span class="w-6 h-6 rounded-full bg-brand/25 text-orange-300 flex items-center justify-center font-bold" data-i18n="mockInit1">م</span>
-                  </div>
-                </div>
-                <div class="rounded-xl bg-surfaceElevated border border-white/10 p-3.5 space-y-2.5">
-                  <span data-i18n="mockTask3Tag"
-                    class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/25">اقترحها المساعد</span>
-                  <p data-i18n="mockTask3Title" class="text-sm font-semibold text-white">كتابة وصف المنتجات</p>
-                  <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-                    <span dir="ltr" class="font-mono">#ENJ-21</span>
-                    <span class="w-6 h-6 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center font-bold" data-i18n="mockInit3">أ</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 space-y-3">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span class="flex items-center gap-2 text-emerald-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                    <span data-i18n="colDone">مكتمل</span>
-                  </span>
-                  <span class="font-mono text-emerald-400">1</span>
-                </div>
-                <div class="rounded-xl bg-surfaceElevated/70 border border-emerald-500/20 p-3.5 space-y-2.5">
-                  <span data-i18n="mockTask4Tag"
-                    class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">مكتمل</span>
-                  <p data-i18n="mockTask4Title" class="text-sm font-semibold text-zinc-300 line-through">اختيار ألوان المتجر</p>
-                  <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-1">
-                    <span dir="ltr" class="font-mono">#ENJ-09</span>
-                    <span class="text-emerald-400 font-semibold">100%</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: AI Assistant Preview -->
-            <div data-preview-panel="ai" class="hidden p-5 sm:p-7">
-              <div class="max-w-2xl mx-auto space-y-4">
-                <div class="flex justify-end">
-                  <div class="rounded-2xl bg-brand/15 border border-brand/30 px-4 py-3 text-sm text-orange-100 max-w-md">
-                    <span data-i18n="mockAiUser">قسّم إطلاق المتجر إلى مهام لهذا الأسبوع</span>
-                  </div>
-                </div>
-                <div class="rounded-2xl bg-surfaceElevated border border-white/10 p-4 sm:p-5 space-y-4">
-                  <div class="flex items-center gap-2 text-xs font-semibold text-brand">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
-                    </svg>
-                    <span data-i18n="mockAiLabel">المساعد الذكي</span>
-                  </div>
-                  <p data-i18n="mockAiReply" class="text-sm text-zinc-200 leading-relaxed">
-                    هذه 3 مهام مرتبة حسب الأولوية، ويمكنك إضافتها إلى اللوحة مباشرة:
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                    <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 text-zinc-200 font-medium" data-i18n="mockAiT1">1. تجهيز صور المنتجات</div>
-                    <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 text-zinc-200 font-medium" data-i18n="mockAiT2">2. تحديد أسعار الشحن</div>
-                    <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 text-zinc-200 font-medium" data-i18n="mockAiT3">3. تجربة طلب كامل</div>
-                  </div>
-                  <a href="enjaz.html"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-hover transition-colors">
-                    <span data-i18n="mockAiBtn">أضف المهام الثلاث</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 3: Team & KPIs Preview -->
-            <div data-preview-panel="team" class="hidden p-5 sm:p-7">
-              <div class="max-w-3xl mx-auto space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h3 data-i18n="mockTeamTitle" class="font-display font-bold text-base text-white">مهام كل عضو</h3>
-                    <p data-i18n="mockTeamSub" class="text-xs text-zinc-400 mt-0.5">كم مهمة عند كل شخص، وكم أنجز منها</p>
-                  </div>
-                  <span data-i18n="previewLive"
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                    متصل
-                  </span>
-                </div>
-                <div class="rounded-2xl bg-surfaceElevated border border-white/10 p-4">
-                  <div class="flex items-center justify-between text-xs mb-2">
-                    <span data-i18n="mockProgressLabel" class="text-zinc-300 font-medium">نسبة إنجاز المشروع</span>
-                    <span class="font-mono font-bold text-brand">78%</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full w-[78%] rounded-full bg-gradient-to-r from-brand to-amber-400"></div>
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-brand/20 text-brand font-bold flex items-center justify-center" data-i18n="mockInit1">م</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white" data-i18n="mockName1">محمود</div>
-                      <div class="text-xs text-zinc-400 font-mono">6 / 7 <span data-i18n="mockTasksUnit">مهام</span></div>
-                    </div>
-                  </div>
-                  <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center" data-i18n="mockInit2">س</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white" data-i18n="mockName2">سارة</div>
-                      <div class="text-xs text-zinc-400 font-mono">5 / 6 <span data-i18n="mockTasksUnit">مهام</span></div>
-                    </div>
-                  </div>
-                  <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center" data-i18n="mockInit3">أ</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white" data-i18n="mockName3">أحمد</div>
-                      <div class="text-xs text-zinc-400 font-mono">4 / 6 <span data-i18n="mockTasksUnit">مهام</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive 3D User Journey Section -->
-    <section id="journey" class="py-20 sm:py-28 border-t border-white/5 bg-surface/35">
+    <!-- How it works: 3 visible steps -->
+    <section id="how" class="py-16 sm:py-20 border-t border-white/5 scroll-mt-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
-          <div class="max-w-2xl">
-            <p data-i18n="journeyEyebrow" class="text-xs font-bold uppercase tracking-widest text-brand">كيف يعمل</p>
-            <h2 data-i18n="journeyTitle" class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
-              4 خطوات من التسجيل إلى التسليم
-            </h2>
-            <p data-i18n="journeyDesc" class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              هكذا يستخدم الفريق إنجاز من أول يوم. اختر خطوة لترى تفاصيلها.
-            </p>
+        <div class="max-w-2xl">
+          <h2 data-i18n="howTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white">كيف يعمل؟</h2>
+          <p data-i18n="howDesc" class="mt-3 text-base text-zinc-400">ثلاث خطوات، ولا تحتاج إلى أي إعداد.</p>
+        </div>
+        <ol class="mt-10 grid md:grid-cols-3 gap-4 sm:gap-5">
+          <li class="relative p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center" aria-hidden="true">1</span>
+            <h3 data-i18n="how1Title" class="mt-4 font-display font-bold text-lg text-white">أنشئ مشروعاً</h3>
+            <p data-i18n="how1Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">اكتب اسمك وابدأ كزائر، أو ادخل بحساب Google أو Discord أو GitHub، ثم أنشئ مشروعاً في ثوانٍ.</p>
+          </li>
+          <li class="relative p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center" aria-hidden="true">2</span>
+            <h3 data-i18n="how2Title" class="mt-4 font-display font-bold text-lg text-white">ادعُ فريقك</h3>
+            <p data-i18n="how2Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">أرسل كود المشروع أو رابطه لزملائك فينضمون فوراً. لا يرى المشروع أحد غيرهم.</p>
+          </li>
+          <li class="relative p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center" aria-hidden="true">3</span>
+            <h3 data-i18n="how3Title" class="mt-4 font-display font-bold text-lg text-white">وزّعوا المهام وتابعوا التقدم</h3>
+            <p data-i18n="how3Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">أضيفوا المهام وحدّدوا لكل منها مسؤولاً وموعداً، وانقلوها من «قيد الانتظار» إلى «مكتمل».</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features with real screenshots -->
+    <section id="features" class="py-16 sm:py-20 border-t border-white/5 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-24">
+        <div class="max-w-2xl">
+          <h2 data-i18n="featTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white">ماذا يمكنك أن تفعل بإنجاز؟</h2>
+          <p data-i18n="featDesc" class="mt-3 text-base text-zinc-400">هذه لقطات حقيقية من التطبيق.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <p data-i18n="f1Label" class="text-sm font-bold text-brand">المهام</p>
+            <h3 data-i18n="f1Title" class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">كل المهام أمامك، في لوحة أو جدول أو تقويم</h3>
+            <p data-i18n="f1Desc" class="mt-3 text-base text-zinc-400 leading-relaxed">اعرف في لحظة ما المطلوب، ومن يعمل عليه، وما الذي تأخر.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1B1" class="text-zinc-300">ثلاثة أعمدة واضحة: قيد الانتظار، وجاري العمل، ومكتمل</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1B2" class="text-zinc-300">تقويم شهري، واسحب المهمة إلى يوم آخر لتغيير موعدها</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1B3" class="text-zinc-300">المهام المتأخرة تظهر باللون الأحمر</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1B4" class="text-zinc-300">بحث وفلترة حسب الشخص والأولوية</span></li>
+            </ul>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="journeyStepCounter" dir="ltr" class="font-mono text-sm font-bold text-brand bg-brand/10 border border-brand/30 px-3 py-1.5 rounded-xl">01 / 04</span>
-            <div class="w-28 h-2 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
-              <div id="journeyProgressFill" class="h-full w-1/4 rounded-full bg-gradient-to-r from-brand to-amber-400 transition-all duration-300"></div>
+          <div class="">
+            <div class="browser-frame rounded-2xl overflow-hidden ">
+            <div class="flex items-center gap-1.5 px-4 h-8 border-b border-white/10 bg-white/[0.02]" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
             </div>
+            <img src="assets/home/ar-calendar.webp" data-src-ar="assets/home/ar-calendar.webp" data-src-en="assets/home/en-calendar.webp" data-i18n-alt="f1ImgAlt" alt="تقويم المهام في إنجاز يعرض مواعيد التسليم خلال الشهر" width="1200" height="435" loading="lazy" decoding="async" class="block w-full h-auto " />
+          </div>
           </div>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <!-- Left: 4 Interactive Chapter Selectors -->
-          <div role="tablist" aria-label="User journey chapters" class="lg:col-span-5 space-y-3 reveal">
-            <button type="button" role="tab" aria-selected="true" data-journey-btn="1" onclick="selectJourneyStep(1)"
-              class="journey-step-btn w-full rounded-2xl p-4 sm:p-5 flex items-start gap-4 cursor-pointer">
-              <span class="journey-dot shrink-0 w-9 h-9 rounded-xl bg-white/10 text-zinc-300 font-mono text-xs font-bold flex items-center justify-center transition-all">01</span>
-              <div>
-                <div data-i18n="j1Step" class="text-[11px] font-semibold text-brand uppercase tracking-wider">الخطوة 1</div>
-                <div data-i18n="j1Title" class="font-display font-bold text-base text-white mt-0.5">ادخل في ثوانٍ</div>
-                <p data-i18n="j1Short" class="text-xs text-zinc-400 mt-1 leading-relaxed">باسمك فقط، أو بحساب Google أو Discord أو GitHub.</p>
-              </div>
-            </button>
-
-            <button type="button" role="tab" aria-selected="false" data-journey-btn="2" onclick="selectJourneyStep(2)"
-              class="journey-step-btn w-full rounded-2xl p-4 sm:p-5 flex items-start gap-4 cursor-pointer">
-              <span class="journey-dot shrink-0 w-9 h-9 rounded-xl bg-white/10 text-zinc-300 font-mono text-xs font-bold flex items-center justify-center transition-all">02</span>
-              <div>
-                <div data-i18n="j2Step" class="text-[11px] font-semibold text-brand uppercase tracking-wider">الخطوة 2</div>
-                <div data-i18n="j2Title" class="font-display font-bold text-base text-white mt-0.5">أنشئ مشروعاً وادعُ فريقك</div>
-                <p data-i18n="j2Short" class="text-xs text-zinc-400 mt-1 leading-relaxed">لكل مشروع كود، أرسله لزملائك لينضموا.</p>
-              </div>
-            </button>
-
-            <button type="button" role="tab" aria-selected="false" data-journey-btn="3" onclick="selectJourneyStep(3)"
-              class="journey-step-btn w-full rounded-2xl p-4 sm:p-5 flex items-start gap-4 cursor-pointer">
-              <span class="journey-dot shrink-0 w-9 h-9 rounded-xl bg-white/10 text-zinc-300 font-mono text-xs font-bold flex items-center justify-center transition-all">03</span>
-              <div>
-                <div data-i18n="j3Step" class="text-[11px] font-semibold text-brand uppercase tracking-wider">الخطوة 3</div>
-                <div data-i18n="j3Title" class="font-display font-bold text-base text-white mt-0.5">خطّط مع المساعد الذكي</div>
-                <p data-i18n="j3Short" class="text-xs text-zinc-400 mt-1 leading-relaxed">اكتب هدفك، واحصل على قائمة مهام جاهزة.</p>
-              </div>
-            </button>
-
-            <button type="button" role="tab" aria-selected="false" data-journey-btn="4" onclick="selectJourneyStep(4)"
-              class="journey-step-btn w-full rounded-2xl p-4 sm:p-5 flex items-start gap-4 cursor-pointer">
-              <span class="journey-dot shrink-0 w-9 h-9 rounded-xl bg-white/10 text-zinc-300 font-mono text-xs font-bold flex items-center justify-center transition-all">04</span>
-              <div>
-                <div data-i18n="j4Step" class="text-[11px] font-semibold text-brand uppercase tracking-wider">الخطوة 4</div>
-                <div data-i18n="j4Title" class="font-display font-bold text-base text-white mt-0.5">نفّذ وتابع التقدم</div>
-                <p data-i18n="j4Short" class="text-xs text-zinc-400 mt-1 leading-relaxed">انقل المهام بين الأعمدة، والكل يرى التحديث فوراً.</p>
-              </div>
-            </button>
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <p data-i18n="f2Label" class="text-sm font-bold text-brand">الذكاء الاصطناعي</p>
+            <h3 data-i18n="f2Title" class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">مساعد ذكي يخطط معك</h3>
+            <p data-i18n="f2Desc" class="mt-3 text-base text-zinc-400 leading-relaxed">اكتب هدفك بكلماتك، فيقترح المساعد مهاماً مرتبة حسب الأولوية تضيفها إلى اللوحة بضغطة واحدة.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2B1" class="text-zinc-300">يعرف تفاصيل مشروعك ومهامه وأعضاءه</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2B2" class="text-zinc-300">يقسّم أي مهمة كبيرة إلى خطوات صغيرة</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2B3" class="text-zinc-300">يقرأ الصور وملفات PDF وWord وExcel</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2B4" class="text-zinc-300">مجاني ولا يحتاج إلى أي إعداد</span></li>
+            </ul>
           </div>
+          <div class="lg:order-first">
+            <div class="max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60"><img src="assets/home/ar-ai.webp" data-src-ar="assets/home/ar-ai.webp" data-src-en="assets/home/en-ai.webp" data-i18n-alt="f2ImgAlt" alt="المساعد الذكي في إنجاز يقسّم إطلاق المتجر إلى ثلاث مهام قابلة للإضافة" width="640" height="1152" loading="lazy" decoding="async" class="block w-full h-auto " /></div>
+          </div>
+        </div>
 
-          <!-- Right: 3D Interactive Journey Stage -->
-          <div class="lg:col-span-7 scene-3d reveal">
-            <div data-tilt data-tilt-max="5" class="tilt-3d journey-stage-card rounded-3xl p-6 sm:p-8 min-h-[420px] flex flex-col justify-between">
-              <div class="tilt-glare" aria-hidden="true"></div>
-
-              <!-- Stage Panel 1 -->
-              <div data-journey-panel="1" class="space-y-6 depth-sm">
-                <span data-i18n="j1StageBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/15 border border-brand/35 text-brand text-xs font-semibold">الخطوة 1 · الدخول</span>
-                <div>
-                  <h3 data-i18n="j1StageTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">بحساب أو بدونه، كما تفضّل</h3>
-                  <p data-i18n="j1StageDesc" class="mt-2.5 text-sm text-zinc-300 leading-relaxed">اكتب اسمك وابدأ فوراً كزائر، أو سجّل الدخول بحساب Google أو Discord أو GitHub. وإن بدأت كزائر ثم سجّلت لاحقاً، تبقى مشاريعك معك. ويمكنك اختيار لغة الواجهة: العربية أو الإنجليزية.</p>
-                </div>
-                <!-- Mini 3D UI Mockup -->
-                <div class="rounded-2xl bg-obsidian/85 border border-white/10 p-5 space-y-4 depth-md">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                      <img src="assets/brand-logo.png" alt="" class="w-10 h-10 object-contain drop-shadow-[0_2px_8px_rgba(252,106,13,0.3)]" aria-hidden="true" />
-                      <div>
-                        <div class="text-sm font-bold text-white" data-i18n="j1MockTitle">تسجيل الدخول</div>
-                        <div class="text-[11px] text-zinc-400" data-i18n="j1MockSub">زائر · Google · Discord · GitHub</div>
-                      </div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-brand/15 text-brand text-[11px] font-bold" data-i18n="j1MockBadge">ع / EN</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span data-i18n="j1Pill1" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">دخول كزائر</span>
-                    <span data-i18n="j1Pill2" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">Google · Discord · GitHub</span>
-                    <span data-i18n="j1Pill3" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">عربي أو إنجليزي</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage Panel 2 -->
-              <div data-journey-panel="2" class="hidden space-y-6 depth-sm">
-                <span data-i18n="j2StageBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-semibold">الخطوة 2 · المشروع والفريق</span>
-                <div>
-                  <h3 data-i18n="j2StageTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">مشروع لا يراه إلا فريقك</h3>
-                  <p data-i18n="j2StageDesc" class="mt-2.5 text-sm text-zinc-300 leading-relaxed">أنشئ مشروعاً وضع له اسماً وشعاراً، ثم أرسل كوده أو رابطه لأعضاء الفريق. لا يرى المشروع إلا من انضم إليه، ولا يرى أحد مشاريعك الأخرى.</p>
-                </div>
-                <div class="rounded-2xl bg-obsidian/85 border border-white/10 p-5 space-y-4 depth-md">
-                  <div class="flex items-center justify-between">
-                    <div class="text-xs text-zinc-400" data-i18n="j2MockLabel">كود المشروع</div>
-                    <span class="font-mono text-sm font-bold text-brand bg-brand/10 border border-brand/30 px-3 py-1 rounded-lg">PRJ-7KQ2-MX9D-4HTA</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span data-i18n="j2Pill1" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">اسم وشعار للمشروع</span>
-                    <span data-i18n="j2Pill2" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">انضمام بالكود أو الرابط</span>
-                    <span data-i18n="j2Pill3" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">خاص بالأعضاء فقط</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage Panel 3 -->
-              <div data-journey-panel="3" class="hidden space-y-6 depth-sm">
-                <span data-i18n="j3StageBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 text-violet-300 text-xs font-semibold">الخطوة 3 · التخطيط</span>
-                <div>
-                  <h3 data-i18n="j3StageTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">من هدف كبير إلى مهام صغيرة واضحة</h3>
-                  <p data-i18n="j3StageDesc" class="mt-2.5 text-sm text-zinc-300 leading-relaxed">اكتب مثلاً «جهّز إطلاق المتجر»، فيقترح المساعد مهاماً مرتبة حسب الأولوية، وتضيفها إلى اللوحة بضغطة واحدة. ويمكنك أن ترفق ملف PDF أو Word أو Excel ليستخرج منه المهام.</p>
-                </div>
-                <div class="rounded-2xl bg-obsidian/85 border border-violet-500/25 p-5 space-y-4 depth-md">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="text-violet-300 font-semibold" data-i18n="j3MockLabel">المساعد الذكي · Alt + A</span>
-                    <span class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-200 text-[11px]" data-i18n="j3MockBadge">مجاني</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span data-i18n="j3Pill1" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">مهام مرتبة بالأولوية</span>
-                    <span data-i18n="j3Pill2" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">يقرأ ملفاتك وصورك</span>
-                    <span data-i18n="j3Pill3" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">إضافة بضغطة واحدة</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage Panel 4 -->
-              <div data-journey-panel="4" class="hidden space-y-6 depth-sm">
-                <span data-i18n="j4StageBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">الخطوة 4 · التنفيذ</span>
-                <div>
-                  <h3 data-i18n="j4StageTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">الكل يرى التقدم في نفس اللحظة</h3>
-                  <p data-i18n="j4StageDesc" class="mt-2.5 text-sm text-zinc-300 leading-relaxed">اسحب المهمة من «قيد الانتظار» إلى «جاري العمل» ثم «مكتمل». تتحدّث نسبة الإنجاز عند كل أعضاء الفريق فوراً، وترى المهام المتأخرة ومهام كل شخص.</p>
-                </div>
-                <div class="rounded-2xl bg-obsidian/85 border border-emerald-500/25 p-5 space-y-4 depth-md">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="text-zinc-300 font-semibold" data-i18n="j4MockLabel">نسبة إنجاز المشروع</span>
-                    <span class="font-bold text-emerald-400" data-i18n="j4MockValue">100% مكتمل</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full w-full rounded-full bg-gradient-to-r from-brand via-amber-400 to-emerald-400"></div>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span data-i18n="j4Pill1" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">سحب وإفلات</span>
-                    <span data-i18n="j4Pill2" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">نسبة إنجاز محدّثة</span>
-                    <span data-i18n="j4Pill3" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200">مهام كل عضو</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stage Navigation Footer -->
-              <div class="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 relative z-10">
-                <div class="flex items-center gap-2">
-                  <button id="journeyPrevBtn" type="button" onclick="stepJourney(-1)"
-                    class="btn-ghost h-9 px-3.5 rounded-xl text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    <span data-i18n="journeyPrev">الخطوة السابقة</span>
-                  </button>
-                  <button id="journeyNextBtn" type="button" onclick="stepJourney(1)"
-                    class="btn-ghost h-9 px-3.5 rounded-xl text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    <span data-i18n="journeyNext">الخطوة التالية</span>
-                  </button>
-                </div>
-                <a href="enjaz.html"
-                  class="btn-brand inline-flex items-center gap-2 h-9 px-4 rounded-xl text-xs font-bold">
-                  <span data-i18n="journeyTryNow">جرّبها في التطبيق</span>
-                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <p data-i18n="f3Label" class="text-sm font-bold text-brand">العمل الجماعي</p>
+            <h3 data-i18n="f3Title" class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">الفريق كله على نفس الصفحة</h3>
+            <p data-i18n="f3Desc" class="mt-3 text-base text-zinc-400 leading-relaxed">ناقشوا العمل داخل كل مهمة، واعرفوا ما تغيّر دون أن تسألوا.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3B1" class="text-zinc-300">تعليقات على المهام، واكتب @ لتنبيه زميل</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3B2" class="text-zinc-300">خطوات داخل كل مهمة مع نسبة الإنجاز</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3B3" class="text-zinc-300">سجل يوضح من أضاف ومن عدّل ومن أنهى</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-5 h-5 shrink-0 rounded-full bg-brand/15 text-brand flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3B4" class="text-zinc-300">ملخص يومي بمهام اليوم والمتأخرة</span></li>
+            </ul>
+          </div>
+          <div class="">
+            <div class="max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60"><img src="assets/home/ar-task.webp" data-src-ar="assets/home/ar-task.webp" data-src-en="assets/home/en-task.webp" data-i18n-alt="f3ImgAlt" alt="مهمة في إنجاز تعرض خطوات العمل والتعليقات بين أعضاء الفريق" width="900" height="1455" loading="lazy" decoding="async" class="block w-full h-auto " /></div>
+          </div>
+        </div>
+        <div>
+          <h3 data-i18n="moreTitle" class="font-display font-extrabold text-2xl text-white">وأيضاً</h3>
+          <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+            <div><h4 data-i18n="m1Title" class="font-bold text-white">على الجوال والكمبيوتر</h4><p data-i18n="m1Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">يعمل من المتصفح، ويمكن تثبيته كتطبيق.</p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <div><h4 data-i18n="m2Title" class="font-bold text-white">عربي وإنجليزي</h4><p data-i18n="m2Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">الواجهة مصممة للعربية، والتبديل بضغطة.</p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <div><h4 data-i18n="m3Title" class="font-bold text-white">مشاريعك خاصة</h4><p data-i18n="m3Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">لا يرى المشروع إلا أعضاؤه.</p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <div><h4 data-i18n="m4Title" class="font-bold text-white">تحديث فوري</h4><p data-i18n="m4Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">أي تعديل يظهر عند الجميع في لحظته.</p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <div><h4 data-i18n="m5Title" class="font-bold text-white">إشعارات</h4><p data-i18n="m5Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">عندما يسند لك أحد مهمة أو يذكرك.</p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand/12 text-brand flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+            <div><h4 data-i18n="m6Title" class="font-bold text-white">مجاني ومفتوح المصدر</h4><p data-i18n="m6Desc" class="mt-1 text-sm text-zinc-400 leading-relaxed">بلا اشتراك، والكود متاح على GitHub.</p></div>
+          </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3D Bento Grid Feature Showcase -->
-    <section id="features" class="py-20 sm:py-24 border-t border-white/5">
+    <!-- Who it's for -->
+    <section id="who" class="py-16 sm:py-20 border-t border-white/5 scroll-mt-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl reveal">
-          <p data-i18n="featuresEyebrow" class="text-xs font-bold uppercase tracking-widest text-brand">المميزات</p>
-          <h2 data-i18n="featuresTitle" class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
-            كل ما يحتاجه فريقك في مكان واحد
-          </h2>
-          <p data-i18n="featuresDesc" class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-            بدل التنقل بين مجموعات الدردشة والجداول والملفات: المهام والفريق والنقاش في صفحة واحدة.
-          </p>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 scene-3d">
-          <!-- Featured Card 1 -->
-          <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 lg:col-span-3 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-center justify-between gap-3 mb-5 depth-sm">
-              <div class="w-11 h-11 rounded-2xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="6" height="18" rx="1.5" />
-                  <rect x="10.5" y="3" width="6" height="12" rx="1.5" />
-                  <rect x="18" y="3" width="3" height="8" rx="1" />
-                </svg>
-              </div>
-              <span data-i18n="f1Badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">إدارة المهام</span>
-            </div>
-            <h3 data-i18n="f1Title" class="font-display font-bold text-lg sm:text-xl text-white depth-sm">
-              لوحة مهام وجدول وتقويم
-            </h3>
-            <p data-i18n="f1Desc" class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
-              رتّب المهام في ثلاثة أعمدة: قيد الانتظار، وجاري العمل، ومكتمل. حدّد لكل مهمة أولوية وموعداً ومسؤولاً، وابحث وفلتر حسب الشخص. والمهام المتأخرة تظهر باللون الأحمر.
-            </p>
-          </article>
-
-          <!-- Featured Card 2 -->
-          <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 lg:col-span-3 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-center justify-between gap-3 mb-5 depth-sm">
-              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
-                </svg>
-              </div>
-              <span data-i18n="f2Badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-400/25 text-violet-300">ذكاء اصطناعي</span>
-            </div>
-            <h3 data-i18n="f2Title" class="font-display font-bold text-lg sm:text-xl text-white depth-sm">
-              مساعد يقسّم العمل عنك
-            </h3>
-            <p data-i18n="f2Desc" class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
-              يعرف تفاصيل مشروعك ومهامه، فيقترح مهاماً جديدة ويقسّم المهام الكبيرة إلى خطوات، ويقرأ الصور وملفات PDF وWord وExcel. مجاني ولا يحتاج إلى أي إعداد.
-            </p>
-          </article>
-
-          <!-- Card 3 -->
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-            </div>
-            <h3 data-i18n="f3Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">
-              تحديث فوري للفريق كله
-            </h3>
-            <p data-i18n="f3Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-              أي تعديل يظهر عند باقي الفريق فوراً دون تحديث الصفحة. ادعُ الأعضاء بكود المشروع، أو شارك رابطاً يفتح مشروعاً واحداً فقط.
-            </p>
-          </article>
-
-          <!-- Card 4 -->
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M2 12h20" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </div>
-            <h3 data-i18n="f4Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">
-              عربي من الأساس، وإنجليزي أيضاً
-            </h3>
-            <p data-i18n="f4Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-              الواجهة مصممة للعربية من اليمين إلى اليسار، ويمكنك التبديل إلى الإنجليزية بضغطة، ويتذكر التطبيق اختيارك.
-            </p>
-          </article>
-
-          <!-- Card 5 -->
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-            <h3 data-i18n="f5Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">
-              الفريق والملف الشخصي
-            </h3>
-            <p data-i18n="f5Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-              ادخل بحسابك أو كزائر، وضع صورتك ومسمّاك الوظيفي، وشاهد مهام كل عضو وما أنجزه. ويمكنك إضافة أعضاء ليس لديهم حساب لتسند إليهم المهام.
-            </p>
-          </article>
-
-          <!-- Card 6 -->
-          <article data-tilt data-tilt-max="4" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 md:col-span-2 lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-start gap-4 depth-sm">
-              <div class="w-11 h-11 shrink-0 rounded-2xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="m2 17 10 5 10-5" />
-                  <path d="m2 12 10 5 10-5" />
-                </svg>
-              </div>
-              <div>
-                <h3 data-i18n="f6Title" class="font-display font-bold text-base sm:text-lg text-white">
-                  شكل خاص لكل مشروع، ودليل للبداية
-                </h3>
-                <p data-i18n="f6Desc" class="mt-1.5 text-sm text-zinc-400 leading-relaxed max-w-3xl">
-                  اختر أيقونة لمشروعك أو ارفع شعاره، ودليل قصير يشرح للأعضاء الجدد كيف يبدؤون.
-                </p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- What's New Section -->
-    <section id="whats-new" class="py-20 sm:py-24 border-t border-white/5 bg-surface/35">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl reveal">
-          <p class="text-xs font-bold uppercase tracking-widest text-brand inline-flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-brand text-white text-[10px] tracking-normal" data-i18n="nwPill">جديد</span>
-            <span data-i18n="nwEyebrow">آخر الإضافات</span>
-          </p>
-          <h2 data-i18n="nwTitle" class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">إضافات جديدة تجعل العمل الجماعي أسهل</h2>
-          <p data-i18n="nwDesc" class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">نقاش داخل كل مهمة، وتقويم للمواعيد، وسجل لكل ما يحدث في المشروع، وإشعارات تصلك في وقتها.</p>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 scene-3d">
-          <article data-tilt data-tilt-max="5" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 lg:col-span-2 flex flex-col reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-center justify-between gap-3 mb-4 depth-sm">
-              <div class="w-11 h-11 rounded-2xl bg-brand/15 border border-brand/30 text-brand flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              </div>
-              <span data-i18n="nw1Badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand/10 border border-brand/25 text-orange-200">عرض جديد</span>
-            </div>
-            <h3 data-i18n="nw1Title" class="font-display font-bold text-lg text-white depth-sm">تقويم المهام</h3>
-            <p data-i18n="nw1Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">شاهد مواعيد التسليم على تقويم شهري، واسحب أي مهمة إلى يوم آخر لتغيير موعدها. والمهام المتأخرة تظهر باللون الأحمر.</p>
-            <div class="mt-5 pt-1 mt-auto depth-sm" aria-hidden="true"><div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-3">
-                <div class="flex items-center justify-between mb-2"><span data-i18n="nwMockMonth" class="text-[11px] font-bold text-zinc-200">نوفمبر</span><span class="text-[10px] text-zinc-500">◀ ▶</span></div>
-                <div class="grid grid-cols-7 gap-1"><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">1</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">2</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">3<span class="absolute bottom-1 inset-x-1 h-1 rounded-full bg-emerald-400/80"></span></div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">4</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">5<span class="absolute bottom-1 inset-x-1 h-1 rounded-full bg-rose-400/80"></span></div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">6</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">7</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">8</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">9<span class="absolute bottom-1 inset-x-1 h-1 rounded-full bg-brand/80"></span></div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">10</div><div class="aspect-square rounded-md bg-brand text-white font-bold text-[9px] font-mono flex items-start justify-end p-1 relative">11</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">12</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">13</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">14</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">15</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">16<span class="absolute bottom-1 inset-x-1 h-1 rounded-full bg-brand/80"></span></div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">17</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">18</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">19</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">20</div><div class="aspect-square rounded-md bg-white/[0.04] text-zinc-500 text-[9px] font-mono flex items-start justify-end p-1 relative">21</div></div>
-              </div></div>
-          </article>
-          <article data-tilt data-tilt-max="5" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 lg:col-span-2 flex flex-col reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-center justify-between gap-3 mb-4 depth-sm">
-              <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <span data-i18n="nw2Badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300">تعاون</span>
-            </div>
-            <h3 data-i18n="nw2Title" class="font-display font-bold text-lg text-white depth-sm">تعليقات وإشارة @</h3>
-            <p data-i18n="nw2Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">تناقشوا داخل المهمة نفسها بدل الدردشة. اكتب @ واختر اسم زميلك، فيصله إشعار فوراً.</p>
-            <div class="mt-5 pt-1 mt-auto depth-sm" aria-hidden="true"><div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-3 space-y-2">
-                <div class="flex items-start gap-2"><span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold flex items-center justify-center shrink-0" data-i18n="mockInit2">س</span>
-                  <p class="text-[11px] text-zinc-300 bg-white/[0.04] rounded-xl px-2.5 py-1.5"><span class="text-brand font-semibold" data-i18n="nwMockMention">@عمر</span> <span data-i18n="nwMockComment1">راجع التصميم قبل التسليم</span></p></div>
-                <div class="flex items-start gap-2"><span class="w-6 h-6 rounded-full bg-brand/20 text-brand text-[10px] font-bold flex items-center justify-center shrink-0" data-i18n="mockInitOmar">ع</span>
-                  <p class="text-[11px] text-zinc-300 bg-white/[0.04] rounded-xl px-2.5 py-1.5" data-i18n="nwMockComment2">حسناً، سأنهيه اليوم 👍</p></div>
-                <div class="h-7 rounded-lg border border-brand/40 bg-surface/80 px-2.5 flex items-center text-[11px] text-zinc-500">@<span class="w-px h-3.5 bg-brand ms-0.5 animate-pulse"></span></div>
-              </div></div>
-          </article>
-          <article data-tilt data-tilt-max="5" class="tilt-3d bento-card rounded-3xl p-6 sm:p-7 md:col-span-2 lg:col-span-2 flex flex-col reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="flex items-center justify-between gap-3 mb-4 depth-sm">
-              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </div>
-              <span data-i18n="nw3Badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-400/25 text-violet-300">بالذكاء الاصطناعي</span>
-            </div>
-            <h3 data-i18n="nw3Title" class="font-display font-bold text-lg text-white depth-sm">خطوات المهمة</h3>
-            <p data-i18n="nw3Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">قسّم أي مهمة إلى خطوات صغيرة، أو دع الذكاء الاصطناعي يقسّمها لك بضغطة. ونسبة التقدم تظهر على بطاقة المهمة.</p>
-            <div class="mt-5 pt-1 mt-auto depth-sm" aria-hidden="true"><div class="rounded-2xl bg-obsidian/70 border border-white/[0.06] p-3 space-y-2">
-                <div class="flex items-center justify-between"><span class="text-[10px] font-mono text-zinc-400">2/4</span><span class="text-[10px] font-semibold text-violet-300">✦ AI</span></div>
-                <div class="h-1 rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full w-1/2 bg-brand"></div></div>
-                <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-emerald-500 text-obsidian flex items-center justify-center shrink-0"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 13l4 4L19 7"/></svg></span><span data-i18n="nwMockStep1" class="text-[11px] line-through text-zinc-500">جمع المتطلبات</span></div><div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-emerald-500 text-obsidian flex items-center justify-center shrink-0"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 13l4 4L19 7"/></svg></span><span data-i18n="nwMockStep2" class="text-[11px] line-through text-zinc-500">رسم الواجهة</span></div><div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md border border-white/20 shrink-0"></span><span data-i18n="nwMockStep3" class="text-[11px] text-zinc-200">مراجعة مع الفريق</span></div><div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md border border-white/20 shrink-0"></span><span data-i18n="nwMockStep4" class="text-[11px] text-zinc-200">التسليم</span></div>
-              </div></div>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            </div>
-            <h3 data-i18n="nw4Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">سجل النشاط</h3>
-            <p data-i18n="nw4Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">كل تغيير في المشروع يُسجَّل لحظة بلحظة: من أضاف مهمة، ومن نقلها، ومن علّق عليها.</p>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 text-amber-300 flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            </div>
-            <h3 data-i18n="nw5Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">إشعارات</h3>
-            <p data-i18n="nw5Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">يصلك تنبيه عندما يسند لك أحد مهمة، أو يذكرك بـ @، أو يعلّق على مهمتك، حتى لو كان التطبيق في تبويب آخر.</p>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-brand/15 border border-brand/30 text-brand flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M5.6 5.6 7 7M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
-            </div>
-            <h3 data-i18n="nw6Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">ملخص يومي</h3>
-            <p data-i18n="nw6Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">عند فتح التطبيق ترى مهام اليوم، والمهام المتأخرة، وما أنجزه الفريق، مع ملخص قصير يقترح عليك بماذا تبدأ.</p>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/25 text-rose-300 flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>
-            </div>
-            <h3 data-i18n="nw7Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">تحديث فوري وزر تراجع</h3>
-            <p data-i18n="nw7Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">أي تعديل يظهر في لحظته دون انتظار. وإن حذفت مهمة بالخطأ، أعدها بزر «تراجع».</p>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            </div>
-            <h3 data-i18n="nw8Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">تطبيق على جوالك</h3>
-            <p data-i18n="nw8Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">ثبّت إنجاز كتطبيق على الجوال أو الكمبيوتر، وتصفّح آخر بياناتك حتى بدون إنترنت.</p>
-          </article>
-          <article data-tilt data-tilt-max="7" class="tilt-3d bento-card rounded-3xl p-6 lg:col-span-2 reveal">
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/25 text-teal-300 flex items-center justify-center mb-4 depth-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3 data-i18n="nw9Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">مشاريعك خاصة</h3>
-            <p data-i18n="nw9Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">لا يرى مشروعك إلا أعضاؤه، وكود المشروع عشوائي فلا يمكن تخمينه.</p>
-          </article>
-        </div>
-
-        <div class="mt-10 flex justify-center reveal">
-          <a href="enjaz.html" class="btn-brand inline-flex items-center gap-2 h-11 px-6 rounded-xl text-sm font-semibold">
-            <span data-i18n="nwCta">جرّب المميزات الجديدة</span>
-            <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product Use Cases & Value Comparison Section -->
-    <section id="use-cases" class="py-20 sm:py-24 border-t border-white/5 bg-surface/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl reveal">
-          <p data-i18n="ucEyebrow" class="text-xs font-bold uppercase tracking-widest text-brand">لمن إنجاز؟</p>
-          <h2 data-i18n="ucTitle" class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
-            يناسب أي فريق، صغيراً كان أو كبيراً
-          </h2>
-          <p data-i18n="ucDesc" class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-            أمثلة على من يستخدم إنجاز وكيف يفيدهم:
-          </p>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scene-3d">
-          <!-- Left: 4 Use Case Cards -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
-            <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="w-10 h-10 rounded-xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand mb-4 depth-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <h3 data-i18n="uc1Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">فرق البرمجة والمنتجات</h3>
-              <p data-i18n="uc1Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                خطّطوا للأسابيع القادمة، ورتّبوا الأولويات، وقسّموا كل ميزة جديدة إلى مهام بمساعدة المساعد الذكي.
-              </p>
-            </article>
-
-            <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-4 depth-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
-              </div>
-              <h3 data-i18n="uc2Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">مشاريع التخرج والفرق الطلابية</h3>
-              <p data-i18n="uc2Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                ينضم الزملاء بالكود، ويعرف كل واحد مهامه، وترون نسبة الإنجاز قبل موعد التسليم.
-              </p>
-            </article>
-
-            <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300 mb-4 depth-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-              </div>
-              <h3 data-i18n="uc3Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">الوكالات وفرق التسويق</h3>
-              <p data-i18n="uc3Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                أرسل للعميل رابطاً يفتح مشروعه فقط، ليتابع التقدم بنفسه دون أن يرى مشاريعك الأخرى.
-              </p>
-            </article>
-
-            <article data-tilt data-tilt-max="6" class="tilt-3d bento-card rounded-3xl p-6">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-4 depth-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
-              <h3 data-i18n="uc4Title" class="font-display font-bold text-base sm:text-lg text-white depth-sm">المستقلون والمهام الشخصية</h3>
-              <p data-i18n="uc4Desc" class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                رتّب مهامك اليومية، وتابع مواعيدك، ودع المساعد يساعدك حين لا تعرف من أين تبدأ.
-              </p>
-            </article>
+        <h2 data-i18n="whoTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white">لمن إنجاز؟</h2>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-xl bg-white/5 text-zinc-200 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <h3 data-i18n="who1Title" class="mt-4 font-bold text-white">مشاريع التخرج والفرق الطلابية</h3>
+            <p data-i18n="who1Desc" class="mt-1.5 text-sm text-zinc-400 leading-relaxed">كل واحد يعرف مهامه، والكل يرى التقدم قبل موعد التسليم.</p>
           </div>
-
-          <!-- Right: 3D Before vs With Enjaz Card -->
-          <div class="lg:col-span-5 reveal">
-            <div data-tilt data-tilt-max="5" class="tilt-3d journey-stage-card rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between">
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="space-y-6 depth-sm">
-                <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div class="flex items-center gap-2.5">
-                    <img src="assets/brand-logo.png" alt="" class="w-9 h-9 object-contain drop-shadow-[0_2px_8px_rgba(252,106,13,0.3)]" aria-hidden="true" />
-                    <h3 data-i18n="cmpTitle" class="font-display font-bold text-lg text-white">قبل إنجاز وبعده</h3>
-                  </div>
-                  <span data-i18n="cmpBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand/15 border border-brand/30 text-brand">مقارنة سريعة</span>
-                </div>
-
-                <!-- Before -->
-                <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-4 space-y-2.5">
-                  <div data-i18n="cmpBeforeTitle" class="text-xs font-bold uppercase tracking-wider text-zinc-400">قبل إنجاز</div>
-                  <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
-                    <li class="flex items-start gap-2">
-                      <span class="text-rose-400 font-bold" aria-hidden="true">×</span>
-                      <span data-i18n="cmpBefore1">المهام ضائعة بين رسائل الدردشة والملفات.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-rose-400 font-bold" aria-hidden="true">×</span>
-                      <span data-i18n="cmpBefore2">برامج معقدة لا تدعم العربية جيداً.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-rose-400 font-bold" aria-hidden="true">×</span>
-                      <span data-i18n="cmpBefore3">وقت طويل في تقسيم المشروع إلى مهام.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <!-- With Enjaz -->
-                <div class="rounded-2xl bg-brand/[0.08] border border-brand/30 p-4 space-y-2.5 depth-md">
-                  <div data-i18n="cmpAfterTitle" class="text-xs font-bold uppercase tracking-wider text-brand">مع إنجاز</div>
-                  <ul class="space-y-2 text-xs sm:text-sm text-zinc-100">
-                    <li class="flex items-start gap-2">
-                      <span class="text-emerald-400 font-bold" aria-hidden="true">✓</span>
-                      <span data-i18n="cmpAfter1">لوحة واحدة يراها الفريق كله، ومحدّثة دائماً.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-emerald-400 font-bold" aria-hidden="true">✓</span>
-                      <span data-i18n="cmpAfter2">واجهة عربية واضحة، وإنجليزية عند الحاجة.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-emerald-400 font-bold" aria-hidden="true">✓</span>
-                      <span data-i18n="cmpAfter3">المساعد يقسّم المشروع إلى مهام في ثوانٍ.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="mt-6 pt-4 border-t border-white/10 relative z-10">
-                <a href="enjaz.html"
-                  class="btn-brand w-full inline-flex items-center justify-center gap-2 h-11 rounded-2xl text-sm font-bold">
-                  <span data-i18n="cmpCta">جرّبه مجاناً</span>
-                  <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-xl bg-white/5 text-zinc-200 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+            <h3 data-i18n="who2Title" class="mt-4 font-bold text-white">فرق البرمجة والمنتجات</h3>
+            <p data-i18n="who2Desc" class="mt-1.5 text-sm text-zinc-400 leading-relaxed">رتّبوا الأولويات وقسّموا كل ميزة إلى مهام.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-xl bg-white/5 text-zinc-200 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <h3 data-i18n="who3Title" class="mt-4 font-bold text-white">الوكالات وفرق التسويق</h3>
+            <p data-i18n="who3Desc" class="mt-1.5 text-sm text-zinc-400 leading-relaxed">أرسل للعميل رابطاً يفتح مشروعه فقط.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-borderSubtle">
+            <span class="w-10 h-10 rounded-xl bg-white/5 text-zinc-200 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <h3 data-i18n="who4Title" class="mt-4 font-bold text-white">المستقلون</h3>
+            <p data-i18n="who4Desc" class="mt-1.5 text-sm text-zinc-400 leading-relaxed">نظّم مهامك ومواعيدك في مكان واحد.</p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Final CTA Banner -->
 
     <!-- FAQ (mirrored in the FAQPage structured data in <head>) -->
-    <section id="faq" class="py-20 sm:py-24 border-t border-white/5">
+    <section id="faq" class="py-16 sm:py-20 border-t border-white/5 scroll-mt-16">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center reveal">
-          <p data-i18n="faqEyebrow" class="text-xs font-bold uppercase tracking-widest text-brand">الأسئلة الشائعة</p>
-          <h2 data-i18n="faqTitle" class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">كل ما تريد معرفته عن إنجاز</h2>
+        <div class="text-center">
+          <p data-i18n="faqEyebrow" class="text-sm font-bold text-brand">الأسئلة الشائعة</p>
+          <h2 data-i18n="faqTitle" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">أسئلة يسألها الناس عادةً</h2>
         </div>
-        <div class="mt-10 space-y-3 reveal">
+        <div class="mt-10 space-y-3">
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq1Q" class="font-display font-bold text-sm sm:text-base text-white">ما هو إنجاز؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1198,7 +460,7 @@
             <p data-i18n="faq1A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">إنجاز تطبيق ويب مجاني لإدارة مشاريع الفرق باللغتين العربية والإنجليزية. تضيف فيه المهام وتوزّعها على الفريق، ويرى الجميع التحديثات في نفس اللحظة، ومعه مساعد ذكي يحوّل الأهداف الكبيرة إلى مهام صغيرة.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq2Q" class="font-display font-bold text-sm sm:text-base text-white">هل إنجاز مجاني؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1207,7 +469,7 @@
             <p data-i18n="faq2A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">نعم. استخدام إنجاز مجاني بالكامل، بلا اشتراك ولا بطاقة ائتمان، وكوده مفتوح المصدر ومنشور على GitHub.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq3Q" class="font-display font-bold text-sm sm:text-base text-white">هل يدعم إنجاز اللغة العربية؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1216,7 +478,7 @@
             <p data-i18n="faq3A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">نعم. إنجاز مصمم للعربية أولاً، والواجهة كلها من اليمين إلى اليسار، ويمكنك التبديل إلى الإنجليزية بضغطة واحدة.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq4Q" class="font-display font-bold text-sm sm:text-base text-white">كيف أضيف فريقي إلى مشروع؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1225,7 +487,7 @@
             <p data-i18n="faq4A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">لكل مشروع كود خاص (مثل PRJ-7KQ2-MX9D-4HTA) ورابط مشاركة. أرسل أيّاً منهما لزملائك، ومن ينضم يرى المشروع وكل تحديثاته فوراً.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq5Q" class="font-display font-bold text-sm sm:text-base text-white">هل أحتاج إلى إنشاء حساب؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1234,7 +496,7 @@
             <p data-i18n="faq5A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">لا. يمكنك البدء كزائر باسمك فقط، أو تسجيل الدخول بحساب Google أو Discord أو GitHub. وإن سجّلت لاحقاً تبقى مشاريعك معك.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq6Q" class="font-display font-bold text-sm sm:text-base text-white">كيف يعمل الذكاء الاصطناعي في إنجاز؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1243,7 +505,7 @@
             <p data-i18n="faq6A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">في التطبيق مساعد ذكي يعرف تفاصيل مشروعك. اكتب له هدفك فيقترح مهاماً مرتبة حسب الأولوية تضيفها بضغطة، ويقسّم أي مهمة إلى خطوات، ويقرأ الصور وملفات PDF وWord وExcel. وهو مجاني ولا يحتاج إلى أي إعداد.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq7Q" class="font-display font-bold text-sm sm:text-base text-white">هل بيانات مشاريعي آمنة وخاصة؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1252,7 +514,7 @@
             <p data-i18n="faq7A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">نعم. لا يرى المشروع إلا أعضاؤه، والحماية مطبّقة على الخادم نفسه وليس في المتصفح فقط. وأكواد المشاريع عشوائية فلا يمكن تخمينها.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq8Q" class="font-display font-bold text-sm sm:text-base text-white">هل يعمل إنجاز على الجوال؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1261,7 +523,7 @@
             <p data-i18n="faq8A" class="px-5 pb-5 -mt-1 text-sm text-zinc-400 leading-relaxed">نعم. الصفحة تعمل على أي جوال، ويمكنك تثبيت إنجاز كتطبيق على الجوال أو الكمبيوتر، وتصفّح آخر بياناتك حتى بدون إنترنت.</p>
           </details>
           <details class="faq-item group rounded-2xl border border-white/10 bg-surface/60 open:border-brand/35 open:bg-brand/[0.04] transition-colors">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-start">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[56px] text-start">
               <h3 data-i18n="faq9Q" class="font-display font-bold text-sm sm:text-base text-white">من طوّر إنجاز؟</h3>
               <span class="w-7 h-7 shrink-0 rounded-lg bg-white/5 border border-white/10 text-brand flex items-center justify-center transition-transform group-open:rotate-45" aria-hidden="true">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1273,49 +535,34 @@
       </div>
     </section>
 
-    <section class="py-16 sm:py-24">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal scene-3d">
-        <div data-tilt data-tilt-max="4"
-          class="tilt-3d relative overflow-hidden rounded-3xl border border-brand/35 bg-gradient-to-br from-[#1C120C] via-surface to-[#11111A] p-8 sm:p-12 text-center shadow-2xl">
-          <div class="tilt-glare" aria-hidden="true"></div>
-          <div class="relative z-10 max-w-2xl mx-auto depth-sm">
-            <img src="assets/brand-logo.png" alt="Enjaz Logo" class="w-20 h-20 mx-auto mb-5 object-contain drop-shadow-[0_8px_24px_rgba(252,106,13,0.45)]" />
-            <h2 data-i18n="ctaBandTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-white">
-              جاهز لتجربته؟
-            </h2>
-            <p data-i18n="ctaBandDesc" class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
-              أنشئ أول مشروع في أقل من دقيقة. مجاني، ولا يحتاج إلى تثبيت أو بطاقة ائتمان.
-            </p>
-            <div class="mt-8">
-              <a href="enjaz.html"
-                class="btn-brand inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-2xl text-sm sm:text-base font-bold">
-                <span data-i18n="ctaBandBtn">ابدأ مجاناً</span>
-                <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </div>
+    <!-- Final call to action -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-brand/30 bg-gradient-to-b from-brand/[0.12] to-transparent p-8 sm:p-12 text-center">
+          <h2 data-i18n="ctaTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-white">ابدأ أول مشروع الآن</h2>
+          <p data-i18n="ctaDesc" class="mt-3 text-base text-zinc-300">مجاني، بدون تثبيت، ولا يحتاج إلى بطاقة ائتمان.</p>
+          <div class="mt-8"><a href="enjaz.html" class="btn-brand inline-flex items-center justify-center gap-2 h-12 px-8 text-base rounded-xl font-bold">
+              <span data-i18n="startFree">ابدأ مجاناً</span>
+              <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a></div>
+          <p class="mt-4 text-sm text-zinc-400"><span data-i18n="heroNote">لا يحتاج تسجيلاً: اكتب اسمك وأنشئ أول مشروع في دقيقة.</span></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/brand-logo.png" alt="" class="w-7 h-7 object-contain" aria-hidden="true" />
+  <footer class="border-t border-white/10 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div class="flex items-center gap-2.5 text-center sm:text-start">
+        <img src="assets/brand-logo.png" alt="" width="28" height="28" class="w-7 h-7 object-contain" />
         <p><span data-i18n="footerNote">إنجاز — تطبيق مجاني ومفتوح المصدر لإدارة مشاريع الفرق.</span>
-          <span class="block sm:inline sm:ms-1"><span data-i18n="footerBy">من تطوير</span> <a href="https://github.com/OmarioooYT" rel="author noopener" target="_blank" class="inline-flex items-center min-h-[44px] min-w-[44px] px-1 text-zinc-200 hover:text-brand transition-colors">Omariooo</a> · <a href="LICENSE" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors">GPL-3.0</a></span></p>
+          <span class="block sm:inline sm:ms-1"><span data-i18n="footerBy">من تطوير</span> <a href="https://github.com/OmarioooYT" rel="author noopener" target="_blank" class="inline-flex items-center min-h-[44px] px-1 text-zinc-200 hover:text-brand transition-colors">Omariooo</a> · <a href="LICENSE" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors">GPL-3.0</a></span></p>
       </div>
-      <div class="flex items-center gap-5">
-        <a href="enjaz.html" data-i18n="footerLaunch" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 text-brand hover:text-brand-hover font-semibold transition-colors">افتح التطبيق</a>
-        <a href="#faq" data-i18n="footerFaq" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors">الأسئلة الشائعة</a>
+      <div class="flex items-center gap-3">
+        <a href="enjaz.html" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 text-brand hover:text-brand-hover font-semibold transition-colors"><span data-i18n="footerLaunch">افتح التطبيق</span></a>
+        <a href="#faq" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors"><span data-i18n="footerFaq">الأسئلة الشائعة</span></a>
         <a href="https://github.com/OmarioooYT/Enjaz" rel="noopener" target="_blank" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors">GitHub</a>
-        <a href="#top" data-i18n="footerTop" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors">العودة للأعلى</a>
+        <a href="#top" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-1 hover:text-white transition-colors"><span data-i18n="footerTop">العودة للأعلى</span></a>
       </div>
     </div>
   </footer>
