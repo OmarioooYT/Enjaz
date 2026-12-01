@@ -1,6 +1,6 @@
 /**
  * Enjaz — Landing page (index.html): translations and language switching,
- * plus the mobile menu.
+ * the mobile menu, and a one-time retry for screenshots that failed to load.
  *
  * Copyright (C) 2026 Omariooo
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -264,7 +264,26 @@ function toggleMobileNav(forceState) {
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
+/**
+ * Retries a screenshot once if it failed to load (e.g. a dropped connection
+ * while the site was updating), instead of leaving a broken image.
+ *
+ * @param {HTMLImageElement} img
+ */
+function retryImageOnce(img) {
+  if (img.dataset.retried) return;
+  img.dataset.retried = '1';
+  setTimeout(() => {
+    const src = img.getAttribute('src');
+    img.setAttribute('src', src + (src.includes('?') ? '&' : '?') + 'retry=1');
+  }, 800);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('main img').forEach((img) => {
+    img.addEventListener('error', () => retryImageOnce(img));
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) retryImageOnce(img);
+  });
   if (currentLang !== 'ar') applyHomeLanguage(currentLang);
   else {
     const label = document.getElementById('langToggleLabel');
